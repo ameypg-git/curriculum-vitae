@@ -114,7 +114,7 @@
   topsep=4pt,itemsep=5.6pt,parsep=0pt,partopsep=0pt,
   before={\interlinepenalty=10000}}
 % \talk{Type}{Bold part}{Rest of the line}
-\newcommand{\talk}[3]{\item \ifblank{#1}{}{(#1) }\textbf{#2}. #3}
+\newcommand{\talk}[3]{\item \ifblank{#1}{}{(#1) }\textbf{#2}\ifblank{#3}{}{. #3}}
 
 % ---------- Publications ----------
 \newlist{pubs}{description}{1}
