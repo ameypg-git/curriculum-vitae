@@ -60,4 +60,4 @@ latexmk -pdf cv.tex
 ## Remotes
 
 - `origin`: GitHub, the source of truth. A push triggers the build and updates the PDF link above.
-- `overleaf` (once added): Overleaf mirror for editing in the browser. Pull from it before editing locally if changes were made there.
+- `overleaf`: Overleaf mirror for editing in the browser. Overleaf compiles `main.tex`, which just loads `cv.tex`. Pull from it before editing locally if changes were made there.
