@@ -1,0 +1,20 @@
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+
+# The PDF is built on every push and served from GitHub Pages
+cv.pdf
+
+# Reference material that is not mine to publish
+CV_Nivedita.pdf
+
+.DS_Store

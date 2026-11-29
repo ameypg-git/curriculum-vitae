@@ -1,0 +1,34 @@
+% Amey Gaikwad -- Curriculum Vitae
+% Build: latexmk -pdf cv.tex
+% To hide a section, comment out its \input line. To reorder, move the line.
+\documentclass[10pt]{article}
+\usepackage{cv-style}
+
+\hypersetup{pdftitle={Amey Gaikwad -- Curriculum Vitae},pdfauthor={Amey Gaikwad}}
+
+\begin{document}
+
+\cvheader{Amey Gaikwad}
+  {University of Minnesota Twin Cities, Minneapolis, MN}
+  {\href{mailto:agaikwad@umn.edu}{agaikwad@umn.edu}\cvsep
+   \href{https://inspirehep.net/authors/3088442?ui-citation-summary=true}{INSPIRE}\cvsep
+   \href{https://orcid.org/0009-0003-0742-1481}{ORCID}\cvsep
+   \href{https://github.com/ameypg-git}{GitHub}\cvsep
+   \href{https://www.linkedin.com/in/amey-gaikwad-9587392a7}{LinkedIn}}
+
+\input{sections/interests}
+\input{sections/positions}
+\input{sections/education}
+\input{sections/publications}
+\input{sections/invited-talks}
+\input{sections/awards}
+\input{sections/research}
+\input{sections/schools}
+\input{sections/conferences}
+\input{sections/teaching}
+\input{sections/leadership}
+\input{sections/journal-clubs}
+\input{sections/skills}
+\input{sections/references}
+
+\end{document}
