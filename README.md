@@ -10,7 +10,7 @@ Latest PDF: https://ameypg-git.github.io/curriculum-vitae/cv.pdf (rebuilt on eve
 | `cv-style.sty` | All formatting: 12pt Charter, margins, heading rules, and the macros below. |
 | `sections/*.tex` | One file per section; content only. |
 
-Sections, in order: `work`, `education`, `publications`, `research-projects`, `achievements`,
+Sections, in order: `work`, `education`, `interests`, `publications`, `research-projects`, `achievements`,
 `work-experience`, `organizational`, `talks`, `teaching`, `outreach`, `skills`, `references`.
 
 ## Adding things
