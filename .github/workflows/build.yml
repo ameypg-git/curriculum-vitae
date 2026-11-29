@@ -30,7 +30,7 @@ jobs:
           cat > site/index.html <<'EOF'
           <!doctype html>
           <meta charset="utf-8">
-          <title>Amey Gaikwad - Curriculum Vitae</title>
+          <title>Amey P. Gaikwad - Curriculum Vitae</title>
           <meta http-equiv="refresh" content="0; url=cv.pdf">
           <a href="cv.pdf">Curriculum Vitae (PDF)</a>
           EOF
