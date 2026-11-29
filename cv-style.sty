@@ -1,96 +1,125 @@
 % cv-style.sty -- all layout lives here. Content files only call the macros below.
+% Dimensions are matched to the reference CV: 12pt Bitstream Charter, US letter,
+% 2cm side margins, 1cm top, 1.35cm bottom, 14.5pt leading.
 %
 %   \cvheader{Name}{Affiliation line}{Links line}
-%   \entry{Bold title}{Second line (may be empty)}{Dates}{Body (may be empty)}
-%   \award{Name}{Awarding body}{Year}{Short description (may be empty)}
-%   \begin{talks} \talk{Series/Event}{Place}{Month Year}{Duration}{Talk title (may be empty)} \end{talks}
+%   \entry{Bold title}{Second line (may be empty)}{Dates}{Body}      Work, Education
+%   \expentry{Bold title}{Dates}{Body}                               Work Experience etc.
+%   \award{Name}{Awarding body}{Year}{Paragraph description}          Academic achievements
+%   \project{Title}{With / context (may be empty)}{Years}{Paragraph}  Research Projects
+%   \begin{talks} \talk{Type}{Bold part}{Rest of the line} \end{talks}
 %   \begin{pubs}  \pub{Label}{Reference text} \end{pubs}
-%   \begin{cvitems} \item ... \end{cvitems}     bullets inside an entry
-%   \begin{cvlist}  \item ... \end{cvlist}      full-width bullets
-%   \dated{Text}{Year}                          one line with a right-aligned year
-%   \me{Name}                                   your own name in an author list
+%   \begin{tightitems} ... \end{tightitems}   bullets under \entry
+%   \begin{expitems}   ... \end{expitems}     indented bullets under \expentry
+%   \begin{cvlist}     ... \end{cvlist}       stand-alone bullet list (Teaching, Outreach, Skills)
+%   \me{Name}                                 your own name in an author list
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{cv-style}[2026/11/28 CV layout]
+\ProvidesPackage{cv-style}[2026/11/29 CV layout]
 
 \RequirePackage[T1]{fontenc}
 \RequirePackage[utf8]{inputenc}
-\RequirePackage{XCharter}
-\RequirePackage[letterpaper,top=0.75in,bottom=0.8in,left=0.8in,right=0.8in]{geometry}
+\RequirePackage{lmodern}
+\RequirePackage{charter}
+\RequirePackage[letterpaper,left=2cm,right=2cm,top=1cm,bottom=1.35cm,footskip=1cm]{geometry}
 \RequirePackage{etoolbox}
-\RequirePackage{microtype}
 \RequirePackage{xcolor}
 \RequirePackage{titlesec}
 \RequirePackage{enumitem}
-\definecolor{cvlink}{RGB}{0,0,205}
+\RequirePackage{needspace}
+\definecolor{cvlink}{RGB}{0,0,255}
 \RequirePackage[colorlinks=true,urlcolor=cvlink,linkcolor=cvlink]{hyperref}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \raggedbottom
-\pagestyle{plain}
-\emergencystretch=1em
+\raggedright
+\setlength{\topskip}{9pt}
+\pagestyle{empty}
+\emergencystretch=1.5em
+\hyphenpenalty=2000
+\clubpenalty=10000
+\widowpenalty=10000
 
 % ---------- Sections ----------
-\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{1pt}\titlerule]
-\titlespacing*{\section}{0pt}{11pt}{5pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{\hspace{-1pt}}[\vspace{1.1pt}\nointerlineskip\moveleft1pt\vbox{\hrule width \dimexpr\linewidth+1pt\relax height 0.4pt}\nointerlineskip]
+\titlespacing*{\section}{0pt}{8.6pt}{5.6pt}
 \titleformat{\subsection}{\large\bfseries}{}{0pt}{}
-\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titlespacing*{\subsection}{0pt}{16.8pt}{7.8pt}
 
 % ---------- Header ----------
 \newcommand{\cvheader}[3]{%
-  \begin{center}
-    {\fontsize{22}{26}\selectfont #1}\par\vspace{7pt}
-    #2\par\vspace{4pt}
-    #3\par
-  \end{center}\vspace{-4pt}}
-\newcommand{\cvsep}{\hspace{0.5em}|\hspace{0.5em}}
+  {\centering
+    {\Huge #1\par}\vspace{12.4pt}
+    #2\par\vspace{7.2pt}
+    #3\par}\kern-3.6pt}
+% Extra space after a section that ends in a list (place at the end of the section file).
+\newcommand{\cvendlist}{\par\vspace{4.5pt}}
+\newcommand{\cvsep}{\hspace{0.7em}|\hspace{0.4em}}
 
-% ---------- Entries with a right-aligned date column ----------
+% Space before an entry: #1 directly after a heading, #2 otherwise.
+\newcommand{\cv@gap}[2]{\if@nobreak\vspace{#1}\else\addvspace{#2}\fi}
+
+% ---------- Date column ----------
 \newlength{\cvdatewidth}
-\setlength{\cvdatewidth}{2.7cm}
+\setlength{\cvdatewidth}{2.15cm}
 
-\newcommand{\entry}[4]{%
-  \par\addvspace{6pt}%
-  \begingroup
+% Title line with a right-aligned date; the title wraps before the date column.
+\newcommand{\cv@titleline}[2]{%
   \noindent
-  \parbox[t]{\dimexpr\linewidth-\cvdatewidth\relax}{\raggedright
-    \textbf{#1}\ifblank{#2}{}{\\#2}\strut}%
-  \parbox[t]{\cvdatewidth}{\raggedleft #3\strut}\par
-  \endgroup
+  \parbox[t]{\dimexpr\linewidth-\cvdatewidth\relax}{\raggedright #1\strut}%
+  \parbox[t]{\cvdatewidth}{\raggedleft #2\strut}\par}
+
+% ---------- Work / Education ----------
+\newcommand{\entry}[4]{%
+  \par\cv@gap{4.7pt}{14.2pt}%
+  \cv@titleline{\textbf{#1}\ifblank{#2}{}{\\#2}}{#3}%
   \nopagebreak
   \ifblank{#4}{}{#4\par}}
 
+\newlist{tightitems}{itemize}{1}
+\setlist[tightitems]{label=$\bullet$,beginpenalty=10000,leftmargin=10pt,labelsep=5.4pt,
+  topsep=2.85pt,itemsep=2.85pt,parsep=0pt,partopsep=0pt}
+
+% ---------- Work Experience / Organizational Contributions ----------
+\newcommand{\expentry}[3]{%
+  \par\Needspace{4\baselineskip}\cv@gap{-1.2pt}{5pt}%
+  \cv@titleline{\textbf{#1}}{#2}%
+  \nopagebreak
+  \ifblank{#3}{}{#3\par}}
+
+\newlist{expitems}{itemize}{1}
+\setlist[expitems]{label=$\bullet$,beginpenalty=10000,leftmargin=25.7pt,labelsep=5.3pt,
+  rightmargin=\cvdatewidth,topsep=5pt,itemsep=5pt,parsep=0pt,partopsep=0pt}
+
+% ---------- Academic achievements / Research Projects ----------
 \newcommand{\award}[4]{%
-  \par\addvspace{4pt}%
-  \noindent
-  \parbox[t]{\dimexpr\linewidth-\cvdatewidth\relax}{\raggedright
-    \textbf{#1}\ifblank{#2}{}{, \textit{#2}}%
-    \ifblank{#4}{}{\\#4}\strut}%
-  \parbox[t]{\cvdatewidth}{\raggedleft #3\strut}\par}
+  \par\cv@gap{-1.2pt}{4.7pt}%
+  \cv@titleline{\textbf{#1}\ifblank{#2}{}{, \textit{#2}}%
+    \ifblank{#4}{}{\\#4}}{#3}}
 
-\newcommand{\dated}[2]{#1\hfill\mbox{#2}}
+\newcommand{\project}[4]{%
+  \par\Needspace{5\baselineskip}\cv@gap{-1.2pt}{4.7pt}%
+  \cv@titleline{\textbf{#1}\ifblank{#2}{}{, \textit{#2}}}{#3}%
+  \nopagebreak
+  {\rightskip=\dimexpr\cvdatewidth\relax plus 1fil\relax\noindent #4\par}}
 
-% ---------- Lists ----------
-\newlist{cvitems}{itemize}{1}
-\setlist[cvitems]{label=\textbullet,leftmargin=1.2em,
-  topsep=1pt,itemsep=1pt,parsep=0pt,partopsep=0pt}
-
+% ---------- Stand-alone bullet lists ----------
 \newlist{cvlist}{itemize}{1}
-\setlist[cvlist]{label=\textbullet,leftmargin=1.2em,
-  topsep=3pt,itemsep=2pt,parsep=0pt,partopsep=0pt}
+\setlist[cvlist]{label=$\bullet$,beginpenalty=10000,leftmargin=29.3pt,labelsep=5.3pt,
+  topsep=4pt,itemsep=8.3pt,parsep=0pt,partopsep=0pt}
 
 % ---------- Talks ----------
 \newlist{talks}{enumerate}{1}
-\setlist[talks]{label=\arabic*.,leftmargin=2em,topsep=3pt,itemsep=3pt,parsep=0pt,
+\setlist[talks]{label=\arabic*.,leftmargin=14.9pt,labelsep=5.8pt,
+  topsep=4pt,itemsep=5.6pt,parsep=0pt,partopsep=0pt,
   before={\interlinepenalty=10000}}
-% \talk{Series/Event}{Place}{Month Year}{Duration}{Talk title}
-\newcommand{\talk}[5]{%
-  \item \textbf{#1}\ifblank{#5}{}{: \textit{#5}}. #3, #2.\ifblank{#4}{}{ #4.}}
+% \talk{Type}{Bold part}{Rest of the line}
+\newcommand{\talk}[3]{\item \ifblank{#1}{}{(#1) }\textbf{#2}. #3}
 
 % ---------- Publications ----------
 \newlist{pubs}{description}{1}
-\setlist[pubs]{font=\normalfont,labelwidth=4.8em,leftmargin=5.6em,labelsep=0.8em,
-  topsep=3pt,itemsep=4pt,parsep=0pt}
+\setlist[pubs]{font=\normalfont,labelwidth=60pt,leftmargin=66.2pt,labelsep=6.2pt,
+  topsep=4pt,itemsep=4.85pt,parsep=0pt,partopsep=0pt}
 \newcommand{\pub}[2]{\item[{[#1]}] #2}
 \newcommand{\me}[1]{\textbf{#1}}
 \newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{arXiv:#1} \textbf{[#2]}}

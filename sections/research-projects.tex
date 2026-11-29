@@ -1,0 +1,68 @@
+\Needspace{9\baselineskip}
+\section{Research Projects}
+
+\subsection{Theoretical Physics}
+
+% \project{Title}{With / context}{Years}{Paragraph}
+\project{Giant vortex strings and the phases of confining flux tubes}
+  {doctoral research with Thomas Dumitrescu}{2021--26}
+  {Flux tubes are the strings that confine quarks, and their internal structure is governed
+   by non-linear equations with no general solution. Showed that in Abelian Higgs
+   models at large flux $n$ these equations can be solved essentially exactly, and that the
+   solutions fall into universality classes that become sharply distinct phases: a bulk
+   phase with tension $T_n \sim n$ and a domain-wall phase with $T_n \sim n^{2/3}$. In a
+   model with degenerate vacua, stable bound states persist deep in the type-II regime,
+   reminiscent of type-1.5 superconductors but with a single Higgs field [DG26]. Further
+   thesis work: the worldsheet spectrum of the minimal Abelian Higgs string (with Yanyan Li)
+   is in tension with lattice Yang--Mills data, so the minimal model is not a compelling dual
+   of confining strings; in a non-minimal model from deformed Seiberg--Witten theory, the
+   giant-string phases are governed by BPS domain walls. Two further papers in preparation.}
+
+\project{The fate of supersymmetric states in the D1-D5 CFT}
+  {with Suzanne Bintanja and Dikshant Rathore}{2026}
+  {The D1-D5 CFT is a microscopic description of black holes in string theory, but at its
+   solvable point it has far more supersymmetric states than gravity does: most must
+   acquire anomalous dimensions and ``lift'' on the way to the gravity regime. Computed the
+   complete lifting matrices of the lowest 1/4-BPS sectors at second order in conformal
+   perturbation theory, exact in $N$ and including all relevant twisted sectors, using a
+   purpose-built Mathematica pipeline. At this order the number of unlifted states matches
+   the supergravity count at finite $N$, so not every state that can lift does. Mixing
+   between twisted sectors is essential: truncating to the untwisted sector produces a
+   spurious lift. [BGR26]}
+
+\subsection{AI Safety and Machine Learning}
+
+\project{Fine-graining value leakage in language models}
+  {independent research}{2026}
+  {Reanalyzed the Donation Bet bias metric of \textit{Value Leakage} (Betley et al., 2026)
+   on the authors' released data: about 70,000 rollouts across \textbf{26 models} and 9
+   questions. Decomposed the paper's pooled bias into a directional ``lean''
+   toward the outcome a model's values favor and a direction-neutral ``push'' away from the
+   decision threshold, which the pooled metric averages away. On the paper's outcome scale,
+   push is significantly nonzero in \textbf{21 of the 26 models}, and it also appears in all
+   four models with charity-pair framing data. Built reproducible Python analyses of framing,
+   system prompts and chain-of-thought estimates, with bootstrap confidence intervals.
+   \href{https://github.com/ameypg-git/fine-graining-value-leakage}{Code}}
+
+\project{Flow matching on curved data manifolds}
+  {with Sven Harder (UCLA)}{2026}
+  {Straight-line transport between distributions cuts through regions with no data.
+   Implemented metric flow matching, in which a metric learned from the data and
+   interpolants that minimize a geodesic energy keep trajectories on the data manifold;
+   demonstrated on surfaces of genus zero, one and two. IAIFI Summer School project:
+   implemented rectified flow in PyTorch and showed that composing transports around a
+   closed loop restores the distribution but not the individual particles, a holonomy.
+   \href{https://github.com/ameypg-git/flow-matching-iaifi26}{Code}}
+
+\project{Geodesic generative models for cellular dynamics}
+  {with Stathis Megas (Machine Learning in the Life Sciences, University of Vienna)}{2026}
+  {Aim: learn approximate geodesics from a source to a target distribution by minimizing
+   the energy under a data-induced metric, aligning vector fields directly on the data to
+   reduce uncertainty. Target applications are hard problems such as cellular dynamics.}
+
+\project{Variational quantum circuits}
+  {with Di Luo, Department of Electrical and Computer Engineering, UCLA}{2024--25}
+  {Designed variational quantum circuits as hybrid quantum-classical algorithms and trained
+   them with classical optimizers on simulated quantum hardware. Explored applications to
+   discrete optimization and classification, comparing performance across circuit depths
+   and architectures.}
